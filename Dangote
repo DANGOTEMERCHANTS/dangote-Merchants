@@ -1,0 +1,103 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dangote Merchants | Fast Delivery</title>
+<style>
+body{font-family:Arial;margin:0;background:#f8f9fa;text-align:center}
+header{background:#fdf6e3;padding:25px}
+.btn{display:inline-block;background:#7a0c1a;color:white;padding:13px 22px;margin:6px;border-radius:30px;text-decoration:none;font-weight:bold}
+section{padding:20px;max-width:800px;margin:15px auto;background:white;border-radius:12px;text-align:left}
+h2{color:#7a0c1a}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #ccc;font-size:16px}
+.result{font-size:20px;font-weight:bold;color:#7a0c1a;text-align:center}
+</style>
+</head>
+<body>
+
+<header>
+<img src="logo.png" width="200">
+<h1>DANGOTE MERCHANTS</h1>
+<p>Fast, Reliable Delivery Within Nairobi</p>
+<a class="btn" href="https://wa.me/254701108546">Order on WhatsApp</a>
+<a class="btn" href="tel:+254701108546">Call 0701108546</a>
+</header>
+<section>
+<h2>💰 Calculate Your Price</h2>
+<label>Where are you delivering to?</label>
+<select id="area" onchange="calcPrice()">
+<option value="200">Within CBD - Ksh 200</option>
+<option value="300">CBD to Upperhill - Ksh 300</option>
+<option value="300">CBD to Westlands - Ksh 300</option>
+<option value="400">CBD to Kilimani - Ksh 400</option>
+<option value="other">Other Location - Ksh 200 per KM</option>
+</select>
+
+<div id="kmBox" style="display:none;">
+<label>Enter distance in KM:</label>
+<input type="number" id="km" placeholder="e.g. 7" oninput="calcPrice()">
+<p style="font-size:13px;">Formula: KM x 200 = Price. Minimum Ksh 200</p>
+</div>
+
+<div class="result" id="result">Your Price: Ksh 200</div>
+<br>
+<a class="btn" id="orderBtn" href="https://wa.me/254701108546" style="display:block;text-align:center;">Order This Delivery</a>
+</section>
+
+<section>
+<h2>Delivery Rates</h2>
+<p><b>Within CBD:</b> Ksh 200</p>
+<p><b>CBD to Upperhill:</b> Ksh 300</p>
+<p><b>CBD to Westlands:</b> Ksh 300</p>
+<p><b>CBD to Kilimani:</b> Ksh 400</p>
+<p><b>Other locations:</b> Ksh 200 per KM (Minimum Ksh 200)</p>
+<p><i>Pay after delivery - M-Pesa accepted</i></p>
+</section>
+<section>
+<h2>Our Services</h2>
+<p>🚀 Same-Day Delivery - CBD, Westlands, Kilimani, Upperhill</p>
+<p>⚡ Express Rush - Under 1 hour</p>
+<p>📦 Parcel Delivery</p>
+<p>🍔 Food & Grocery Delivery</p>
+<p>📄 Document Delivery</p>
+</section>
+
+<section>
+<h2>How It Works</h2>
+<p><b>1.</b> WhatsApp pickup + drop-off<br>
+<b>2.</b> We confirm price instantly<br>
+<b>3.</b> Rider picks up in minutes<br>
+<b>4.</b> Receiver confirms - Done!</p>
+</section>
+
+<section>
+<h2>Contact Us</h2>
+<p><b>Phone / WhatsApp:</b> 0701108546<br>
+<b>Location:</b> Nairobi, Kenya<br>
+<b>Hours:</b> Mon - Sun, 7AM - 9PM</p>
+<p><i>"We deliver trust, not just parcels."</i></p>
+</section>
+
+<p style="background:#111;color:white;padding:20px;">© 2026 Dangote Merchants | 0701108546</p>
+
+<script>
+function calcPrice(){
+var area=document.getElementById('area').value;
+var kmBox=document.getElementById('kmBox');
+var price=200;
+if(area==='other'){
+kmBox.style.display='block';
+var km=parseFloat(document.getElementById('km').value)||0;
+price=Math.max(200,km*200);
+}else{
+kmBox.style.display='none';
+price=parseInt(area);
+}
+document.getElementById('result').innerText='Your Price: Ksh '+price;
+document.getElementById('orderBtn').href='https://wa.me/254701108546?text='+encodeURIComponent('Hi Dangote Merchants, I want a delivery for Ksh '+price);
+}
+</script>
+</body>
+</html>
